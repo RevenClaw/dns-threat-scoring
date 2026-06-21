@@ -67,13 +67,13 @@ def main():
             with st.spinner("Extracting features..."):
                 features_dict = extract_features(domain)
             
-            # Convert to array in correct order
-            features_array = np.array([[features_dict[col] for col in feature_columns]])
+            # Convert to DataFrame in correct order
+            features_df = pd.DataFrame([features_dict], columns=feature_columns)
             
             # Make prediction
             with st.spinner("Making prediction..."):
-                prediction = model.predict(features_array)[0]
-                probabilities = model.predict_proba(features_array)[0]
+                prediction = model.predict(features_df)[0]
+                probabilities = model.predict_proba(features_df)[0]
             
             # Display results
             st.header("Prediction Results")

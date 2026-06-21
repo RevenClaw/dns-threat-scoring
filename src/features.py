@@ -73,6 +73,10 @@ def extract_features(domain: str) -> dict:
     else:
         domain = str(domain)
     
+    # Strip TLD and subdomains (remove everything after the first dot)
+    if "." in domain:
+        domain = domain.split('.')[0]
+        
     if not domain:
         domain = ""
     

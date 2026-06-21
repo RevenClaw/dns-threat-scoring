@@ -9,7 +9,7 @@ def build_dataset():
     Load benign and malicious domains, extract features, and save to dataset.csv.
     """
     print("Loading benign domains...")
-    benign_df = pd.read_csv('data/benign.csv')
+    benign_df = pd.read_csv('data/benign_clean.csv')
     benign_df['label'] = 0
     
     print("Loading malicious domains...")

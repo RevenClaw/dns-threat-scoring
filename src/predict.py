@@ -37,11 +37,12 @@ def predict_domain(domain: str):
         'max_repeated_char_len'
     ]
     
-    features_array = np.array([[features_dict[col] for col in feature_columns]])
+    import pandas as pd
+    features_df = pd.DataFrame([features_dict], columns=feature_columns)
     
     # Make prediction
-    prediction = model.predict(features_array)[0]
-    probabilities = model.predict_proba(features_array)[0]
+    prediction = model.predict(features_df)[0]
+    probabilities = model.predict_proba(features_df)[0]
     
     # Output results
     label = "Malicious" if prediction == 1 else "Benign"
